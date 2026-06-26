@@ -1,0 +1,15 @@
+docs/
+example/
+examples/
+.git/
+.github/
+.DS_Store
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.pptx
+*.mp4
+*.mov
+node_modules/

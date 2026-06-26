@@ -1,0 +1,7 @@
+.DS_Store
+.claude/
+*.lock
+__pycache__/
+*.pyc
+node_modules/
+examples/
