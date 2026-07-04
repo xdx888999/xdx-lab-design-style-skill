@@ -1,24 +1,27 @@
 # xdx-lab Design Style Skill
 
-面向 AI Agent 的轻量设计风格 Skill。这个仓库只包含实际安装和执行需要的内容，不包含展示站点、大图素材、案例截图或 PPT 文件。
+面向 AI Agent 的全球设计风格 Skill：50 种精选视觉语言、20 位设计大师方法论、120+ 风格知识库，以及一套能校验规范一致性的工具链。这个仓库就是可以直接安装执行的 Skill 本体——只是不包含展示站点和案例截图这类跟"执行"无关的重资产，方便你的 Agent 快速拉取。
 
 ## 包含什么
 
-- `SKILL.md`：主执行说明。
+- `SKILL.md`：主执行说明，Agent 的行动手册。
 - `references/style-index.md`：50 个精选风格索引。
 - `references/styles/`：50 份可执行 `DESIGN.md` 风格规范。
 - `references/masters/`：20 位设计大师方法论 `DESIGN.md`。
 - `references/全球设计风格知识库.md`：120+ 风格知识库，用于动态生成未收录风格。
-- `tools/`：lint、export、transform 等本地校验和 token 导出工具。
+- `tools/`：lint、check-output、export、transform 等本地校验和 token 导出工具。
 
-展示站点和真实案例请看：
+## 想先看效果？
 
-- 在线画廊：https://xdx888999.github.io/xdx-lab-design-skill/?v=20260626-real-examples
-- 展示源码仓库：https://github.com/xdx888999/xdx-lab-design-skill
+50 种风格 + 20 位大师方法论的完整画廊，以及真实制作的海报、网页、PPT、App UI 案例，都放在展示仓库里：
+
+- 在线画廊：https://xdx888999.github.io/xdx-lab-design-skill/
+- 真实案例作品：https://xdx888999.github.io/xdx-lab-design-skill/cases/index.html?v=20260626-real-examples
+- 展示仓库源码：https://github.com/xdx888999/xdx-lab-design-skill
 
 ## 如何安装
 
-如果你的 Agent 支持通过 GitHub 仓库安装 Skill，使用这个轻量仓库：
+如果你的 Agent 支持通过 GitHub 仓库安装 Skill：
 
 ```text
 请根据这个 GitHub 仓库帮我安装并启用 design-style Skill：
