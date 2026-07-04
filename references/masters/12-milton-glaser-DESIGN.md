@@ -30,6 +30,12 @@ typography:
     fontWeight: 600
 rounded:
   none: 0px
+method-rules:
+  grid: "poster structure — hero illustration, big headline, short caption"
+  alignment: "story order: theme, mood, detail, action"
+  decoration: "hand-drawn lines, warm color blocks, paper texture"
+  max-typefaces: 2
+  signature-move: "illustration-plus-human-story"
 ---
 
 # Design System: Milton Glaser Method

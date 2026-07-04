@@ -29,6 +29,12 @@ typography:
     fontWeight: 600
 rounded:
   none: 0px
+method-rules:
+  grid: "white background, single centered figure, minimal text"
+  alignment: "centered"
+  decoration: "none — the visual paradox itself is the only decoration"
+  max-typefaces: 2
+  signature-move: "visual-paradox-single-image"
 ---
 
 # Design System: Shigeo Fukuda Method

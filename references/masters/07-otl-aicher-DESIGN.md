@@ -29,6 +29,12 @@ typography:
     fontWeight: 600
 rounded:
   none: 0px
+method-rules:
+  grid: "unified icon grid with consistent stroke logic and color-coded zones"
+  alignment: "signage-style — must be scannable at a glance"
+  decoration: "flat color-coded zones only, never decorative icon mixing"
+  max-typefaces: 1
+  signature-move: "unified-pictogram-system"
 ---
 
 # Design System: Otl Aicher Method

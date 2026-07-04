@@ -29,6 +29,12 @@ typography:
     fontWeight: 500
 rounded:
   none: 0px
+method-rules:
+  grid: "grid may be deliberately broken — drifting text, extreme cropping"
+  alignment: "must keep one stable anchor: headline, photo, or CTA"
+  decoration: "layered noise, torn or scanned texture, overlap"
+  max-typefaces: 2
+  signature-move: "deconstruction-with-one-anchor"
 ---
 
 # Design System: David Carson Method

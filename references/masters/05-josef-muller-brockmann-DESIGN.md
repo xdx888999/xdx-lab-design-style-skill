@@ -29,6 +29,12 @@ typography:
     fontWeight: 600
 rounded:
   none: 0px
+method-rules:
+  grid: "strict 3/6/12-col grid — every element aligns to it"
+  alignment: "left-aligned, proportions derived mathematically"
+  decoration: "none — no random rotation or filler color blocks"
+  max-typefaces: 1
+  signature-move: "grid-and-proportion-first"
 ---
 
 # Design System: Josef Mueller-Brockmann Method

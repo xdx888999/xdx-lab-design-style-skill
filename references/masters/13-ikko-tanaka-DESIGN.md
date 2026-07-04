@@ -30,6 +30,12 @@ typography:
     fontWeight: 600
 rounded:
   none: 0px
+method-rules:
+  grid: "vertical axis with stage-like, generous whitespace"
+  alignment: "centered on a vertical axis, modern grid with traditional restraint"
+  decoration: "geometric abstraction of traditional motifs, restrained color count"
+  max-typefaces: 3
+  signature-move: "traditional-motif-as-geometry"
 ---
 
 # Design System: Ikko Tanaka Method

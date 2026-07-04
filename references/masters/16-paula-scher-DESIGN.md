@@ -29,6 +29,12 @@ typography:
     fontWeight: 700
 rounded:
   none: 0px
+method-rules:
+  grid: "typography-as-image — type may occupy 50%+ of the frame"
+  alignment: "layered, crisscross, street-poster energy"
+  decoration: "bold color blocks, mixed scale and weight within one headline"
+  max-typefaces: 2
+  signature-move: "type-as-primary-visual"
 ---
 
 # Design System: Paula Scher Method

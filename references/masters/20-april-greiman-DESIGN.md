@@ -30,6 +30,12 @@ typography:
     fontWeight: 500
 rounded:
   none: 0px
+method-rules:
+  grid: "layered digital workbench — collage, scanlines, transparent layers"
+  alignment: "non-linear reading, but headline and key path must stay legible"
+  decoration: "collage, scanlines, window-stacking, parallax-friendly layers"
+  max-typefaces: 2
+  signature-move: "digital-collage-layering"
 ---
 
 # Design System: April Greiman Method

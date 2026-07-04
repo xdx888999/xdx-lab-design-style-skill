@@ -29,6 +29,12 @@ typography:
     fontWeight: 800
 rounded:
   none: 0px
+method-rules:
+  grid: "poster-style zones; hero symbol may break the grid"
+  alignment: "diagonal or centered, built for momentum"
+  decoration: "flat color blocks, cut-paper shapes, bold outlines"
+  max-typefaces: 2
+  signature-move: "one-symbol-tells-the-story"
 ---
 
 # Design System: Saul Bass Method

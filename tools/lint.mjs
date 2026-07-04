@@ -29,7 +29,8 @@ let totalInfo = 0;
 for (const filePath of allFiles) {
   const content = readFileSync(filePath, 'utf-8');
   const name = basename(filePath);
-  const fileFindings = lintFile(content, name);
+  const isMaster = filePath.includes('/masters/') || filePath.includes('\\masters\\');
+  const fileFindings = lintFile(content, name, isMaster);
   findings.push(...fileFindings);
 }
 
@@ -56,7 +57,7 @@ console.log(`Files: ${allFiles.length} | Errors: ${totalErrors} | Warnings: ${to
 
 if (totalErrors > 0) process.exit(1);
 
-function lintFile(content, fileName) {
+function lintFile(content, fileName, isMaster) {
   const results = [];
   const { yaml, body } = splitYamlBody(content);
 
@@ -155,11 +156,28 @@ function lintFile(content, fileName) {
 
   // Rule 9: unknown-key — Check for suspicious YAML keys
   if (yaml) {
-    const knownTopKeys = ['version', 'name', 'colors', 'typography', 'rounded', 'spacing', 'components'];
+    const knownTopKeys = ['version', 'name', 'colors', 'typography', 'rounded', 'spacing', 'components', 'method-rules'];
     const topKeys = [...yaml.matchAll(/^([a-z][a-z-]*):/gm)].map(m => m[1]);
     for (const key of topKeys) {
       if (!knownTopKeys.includes(key)) {
         results.push({ file: fileName, severity: 'warning', rule: 'unknown-key', message: `Unknown top-level YAML key: "${key}"` });
+      }
+    }
+  }
+
+  // Rule 10: missing-method-rules — masters must expose structured method rules,
+  // so their methodology can be checked, not just read as prose in Section 4/6.
+  if (isMaster && yaml) {
+    const requiredKeys = ['grid', 'alignment', 'decoration', 'max-typefaces', 'signature-move'];
+    const blockMatch = yaml.match(/^method-rules:\n((?:  .+\n?)+)/m);
+    if (!blockMatch) {
+      results.push({ file: fileName, severity: 'warning', rule: 'missing-method-rules', message: 'No "method-rules" YAML block found — master methodology is not machine-checkable' });
+    } else {
+      const block = blockMatch[1];
+      for (const key of requiredKeys) {
+        if (!new RegExp(`^\\s{2}${key}:`, 'm').test(block)) {
+          results.push({ file: fileName, severity: 'warning', rule: 'missing-method-rules', message: `"method-rules" block is missing key "${key}"` });
+        }
       }
     }
   }

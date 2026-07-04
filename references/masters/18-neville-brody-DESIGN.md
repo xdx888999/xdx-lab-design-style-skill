@@ -29,6 +29,12 @@ typography:
     fontWeight: 700
 rounded:
   none: 0px
+method-rules:
+  grid: "strict grid and broken grid coexist — rigorous body, radical headline"
+  alignment: "high-contrast, aggressive type layout"
+  decoration: "barcode or number motifs, giant letterforms, acid accent color"
+  max-typefaces: 2
+  signature-move: "radical-type-as-system"
 ---
 
 # Design System: Neville Brody Method

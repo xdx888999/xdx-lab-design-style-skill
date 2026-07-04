@@ -29,6 +29,12 @@ typography:
     fontWeight: 600
 rounded:
   none: 0px
+method-rules:
+  grid: "horizontal motion lines and rounded spec cards around one hero product"
+  alignment: "product-centered — information wraps around it like signage"
+  decoration: "speed lines, subtle photographic shadow, no retro badges"
+  max-typefaces: 3
+  signature-move: "product-as-hero-with-spec-halo"
 ---
 
 # Design System: Raymond Loewy Method

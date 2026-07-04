@@ -31,6 +31,12 @@ typography:
     fontWeight: 500
 rounded:
   none: 0px
+method-rules:
+  grid: "modular grid — sample cards, module cards, timeline structure"
+  alignment: "left-aligned, problem-model-discovery structure"
+  decoration: "warm paper or wood texture in moderation, no retro kitsch"
+  max-typefaces: 2
+  signature-move: "problem-model-discovery-structure"
 ---
 
 # Design System: Charles & Ray Eames Method

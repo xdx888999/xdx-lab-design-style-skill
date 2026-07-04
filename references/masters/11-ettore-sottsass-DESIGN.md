@@ -29,6 +29,12 @@ typography:
     fontWeight: 700
 rounded:
   none: 0px
+method-rules:
+  grid: "asymmetric blocks, each with a clear border — no strict column grid"
+  alignment: "asymmetric, every color block clearly bounded"
+  decoration: "checkerboard, stripes, thick borders, anti-neutral color"
+  max-typefaces: 2
+  signature-move: "memphis-anti-neutral-blocks"
 ---
 
 # Design System: Ettore Sottsass Method

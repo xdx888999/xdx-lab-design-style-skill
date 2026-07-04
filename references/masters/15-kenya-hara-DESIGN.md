@@ -28,6 +28,12 @@ typography:
     fontWeight: 300
 rounded:
   none: 0px
+method-rules:
+  grid: "whitespace is the primary component — never densely filled"
+  alignment: "quiet — headline never crowds the image"
+  decoration: "near-none — thin lines, paper texture, restrained embossing only"
+  max-typefaces: 2
+  signature-move: "emptiness-as-anticipation"
 ---
 
 # Design System: Kenya Hara Method

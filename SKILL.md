@@ -347,6 +347,16 @@ Avoid:        [what NOT to do in this style]
 
 所有输出都必须通过以下检查。没有验证就不要宣称完成。
 
+**自动化校验（可用时优先使用，而不是只靠自查）**
+- 如果产物是 HTML 文件，且当前环境能访问本仓库（本 Skill 以仓库形式被读取，而不是被复制成纯文本片段），生成后运行：
+  ```
+  node tools/check-output.mjs <生成的 HTML 路径> <本次使用的 DESIGN.md 路径>
+  ```
+  这个工具会实际扫描产物里出现的 HEX 颜色和 font-family，和所选 DESIGN.md 的 token 列表比对，检查是否有：泛化色名（`gray`/`blue` 等）、未在该风格 token 列表中的 HEX、完全没用到该风格任何声明字体。不要只凭"看起来对"就宣称完成——这条命令能给出可验证的证据。
+- `[missing-declared-font]` 是 error，必须修复后才能交付。
+- `[unlisted-hex-color]` 是 warning，出现时先判断：是该风格允许的少量点缀色/数据可视化强调色（保留即可），还是模型随手选的颜色（必须换成 DESIGN.md 里的 token）。
+- 如果当前环境无法访问本仓库的 `tools/` 目录（例如 Skill 内容被复制到了其他项目里），退回下面的人工检查清单，不要跳过检查本身。
+
 **风格一致性**
 - 必须使用所选 DESIGN.md 的精确 HEX 颜色，不要用 `gray`、`blue`、`#333` 这类泛化颜色。
 - 必须使用指定字体或合理 fallback，并保留字号、字重、行高和字距层级。

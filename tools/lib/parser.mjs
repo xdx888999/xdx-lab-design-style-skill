@@ -15,6 +15,7 @@ export function parseDesignMd(filePath) {
     spacing: parseSpacing(content),
     rounded: parseRounded(content),
     components: parseComponents(content),
+    methodRules: parseMethodRules(content),
     originalContent: content,
   };
 }
@@ -127,6 +128,18 @@ export function parseTypography(content) {
   while ((m = famRegex.exec(content)) !== null) {
     const role = m[1].trim();
     addFamily(typo, familyKeys, role, m[2]);
+  }
+
+  // 大师文件的 Section 3 通常是纯文本项目符号而非加粗角色名或表格，例如
+  // "- Heading: `Inter`, `Helvetica Neue`, `Arial`; weight 500-650."
+  // 上面的 famRegex（要求 **加粗**）匹配不到这种格式，导致 typography.families
+  // 对所有大师文件都返回空——只在 Section 3 范围内单独识别这种写法。
+  const section3Prose = extractSection(content, '3');
+  if (section3Prose) {
+    const proseRegex = /^-\s*([A-Za-z][A-Za-z /&]*?)\s*:\s*`([^`]+)`/gm;
+    while ((m = proseRegex.exec(section3Prose)) !== null) {
+      addFamily(typo, familyKeys, m[1].trim(), m[2]);
+    }
   }
 
   // 读取 Section 3 中的 Markdown 表格，并按表头识别 Role/Family/Size/Weight。
@@ -287,6 +300,30 @@ export function parseRounded(content) {
   }
 
   return rounded;
+}
+
+// method-rules 只在设计大师文件的 YAML frontmatter 中出现，把方法论的
+// 关键执行规则（网格/对齐/装饰密度/字体数量上限/标志性动作）变成可被
+// lint 检查的结构化字段，而不是只留在 Section 4 的散文描述里。
+export function parseMethodRules(content) {
+  const yamlMatch = content.match(/^---\n([\s\S]*?)\n---\n/);
+  if (!yamlMatch) return null;
+
+  const yaml = yamlMatch[1];
+  const blockMatch = yaml.match(/^method-rules:\n((?:  .+\n?)+)/m);
+  if (!blockMatch) return null;
+
+  const rules = {};
+  for (const line of blockMatch[1].split('\n')) {
+    const m = line.match(/^\s{2}([a-z][a-z0-9-]*):\s*"?(.*?)"?\s*$/i);
+    if (!m) continue;
+    const key = m[1];
+    let value = m[2];
+    if (/^-?\d+$/.test(value)) value = Number(value);
+    rules[key] = value;
+  }
+
+  return Object.keys(rules).length > 0 ? rules : null;
 }
 
 export function parseComponents(content) {
